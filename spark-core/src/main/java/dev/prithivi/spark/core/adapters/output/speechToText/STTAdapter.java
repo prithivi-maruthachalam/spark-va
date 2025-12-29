@@ -1,7 +1,7 @@
-package dev.prithivi.spark.core.adapters.output.stt;
+package dev.prithivi.spark.core.adapters.output.speechToText;
 
 import com.google.cloud.speech.v1.SpeechClient;
-import dev.prithivi.spark.core.adapters.output.stt.helpers.GoogleSttStreamingHelper;
+import dev.prithivi.spark.core.adapters.output.speechToText.helpers.GoogleSttStreamingHelper;
 import java.util.Objects;
 import java.util.function.Consumer;
 import lombok.RequiredArgsConstructor;

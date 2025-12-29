@@ -28,6 +28,7 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok")
     implementation("com.google.genai:google-genai:1.24.0")
     implementation("com.google.cloud:google-cloud-speech:4.75.0")
+    implementation("com.google.cloud:google-cloud-texttospeech:2.82.0")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

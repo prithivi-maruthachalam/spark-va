@@ -1,4 +1,4 @@
-package dev.prithivi.spark.core.adapters.output.stt.constants;
+package dev.prithivi.spark.core.adapters.output.speechToText.constants;
 
 public class AudioPropertyConstant {
   public static final int SAMPLE_RATE = 48000;

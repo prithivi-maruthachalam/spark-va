@@ -1,4 +1,4 @@
-package dev.prithivi.spark.core.adapters.output.stt.constants;
+package dev.prithivi.spark.core.adapters.output.speechToText.constants;
 
 import com.google.cloud.speech.v1.RecognitionConfig;
 import com.google.cloud.speech.v1.RecognitionConfig.AudioEncoding;

@@ -7,7 +7,7 @@ import dev.prithivi.spark.core.adapters.input.websocket.dto.VaResponseDto;
 import dev.prithivi.spark.core.adapters.input.websocket.exception.InvalidRequestException;
 import dev.prithivi.spark.core.adapters.input.websocket.exception.VaWebsocketAdapterExceptionHandler;
 import dev.prithivi.spark.core.adapters.input.websocket.transformer.VaWebsocketAdapterTransformer;
-import dev.prithivi.spark.core.adapters.output.stt.STTAdapter;
+import dev.prithivi.spark.core.adapters.output.speechToText.STTAdapter;
 import dev.prithivi.spark.core.domain.assistant.model.AssistantRequest;
 import dev.prithivi.spark.core.port.input.assistant.AssistantPort;
 import dev.prithivi.spark.core.utils.JacksonUtils;

@@ -1,4 +1,4 @@
-package dev.prithivi.spark.core.adapters.output.stt.helpers;
+package dev.prithivi.spark.core.adapters.output.speechToText.helpers;
 
 import com.google.api.gax.rpc.ClientStream;
 import com.google.api.gax.rpc.ResponseObserver;
@@ -8,8 +8,8 @@ import com.google.cloud.speech.v1.StreamingRecognizeRequest;
 import com.google.cloud.speech.v1.StreamingRecognizeResponse;
 import com.google.common.base.Strings;
 import com.google.protobuf.ByteString;
-import dev.prithivi.spark.core.adapters.output.stt.constants.GoogleSttConstant;
-import dev.prithivi.spark.core.adapters.output.stt.exceptions.GoogleSttAdapterException;
+import dev.prithivi.spark.core.adapters.output.speechToText.constants.GoogleSttConstant;
+import dev.prithivi.spark.core.adapters.output.speechToText.exceptions.GoogleSttAdapterException;
 import jakarta.annotation.PreDestroy;
 import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
