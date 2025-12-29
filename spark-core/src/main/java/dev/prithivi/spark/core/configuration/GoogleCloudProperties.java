@@ -1,4 +1,4 @@
-package dev.prithivi.spark.core.adapters.output.stt.config;
+package dev.prithivi.spark.core.configuration;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

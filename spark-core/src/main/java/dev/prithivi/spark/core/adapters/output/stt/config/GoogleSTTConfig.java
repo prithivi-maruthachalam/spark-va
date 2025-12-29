@@ -4,6 +4,7 @@ import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.speech.v1.SpeechClient;
 import com.google.cloud.speech.v1.SpeechSettings;
+import dev.prithivi.spark.core.configuration.GoogleCloudProperties;
 import jakarta.annotation.Resource;
 import java.io.IOException;
 import lombok.extern.slf4j.Slf4j;
