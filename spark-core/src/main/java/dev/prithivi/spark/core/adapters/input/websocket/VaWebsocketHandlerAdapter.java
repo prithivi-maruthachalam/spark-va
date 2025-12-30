@@ -8,6 +8,7 @@ import dev.prithivi.spark.core.adapters.input.websocket.exception.InvalidRequest
 import dev.prithivi.spark.core.adapters.input.websocket.exception.VaWebsocketAdapterExceptionHandler;
 import dev.prithivi.spark.core.adapters.input.websocket.transformer.VaWebsocketAdapterTransformer;
 import dev.prithivi.spark.core.adapters.output.speechToText.STTAdapter;
+import dev.prithivi.spark.core.adapters.output.textToSpeech.TTSAdapter;
 import dev.prithivi.spark.core.domain.assistant.model.AssistantRequest;
 import dev.prithivi.spark.core.port.input.assistant.AssistantPort;
 import dev.prithivi.spark.core.utils.JacksonUtils;
@@ -35,6 +36,8 @@ public class VaWebsocketHandlerAdapter extends AbstractWebSocketHandler {
 
   private final STTAdapter sttAdapter;
 
+  private final TTSAdapter ttsAdapter;
+
   private final VaWebsocketAdapterExceptionHandler exceptionHandler;
 
   // State
@@ -45,11 +48,13 @@ public class VaWebsocketHandlerAdapter extends AbstractWebSocketHandler {
       AssistantPort assistantPort,
       VaWebsocketAdapterTransformer transformer,
       STTAdapter sttAdapter,
+      TTSAdapter ttsAdapter,
       VaWebsocketAdapterExceptionHandler exceptionHandler) {
     this.objectMapper = objectMapper;
     this.assistantPort = assistantPort;
     this.transformer = transformer;
     this.sttAdapter = sttAdapter;
+    this.ttsAdapter = ttsAdapter;
     this.exceptionHandler = exceptionHandler;
 
     sttAdapter.init(this::handleSttResult);
@@ -100,16 +105,22 @@ public class VaWebsocketHandlerAdapter extends AbstractWebSocketHandler {
 
           AssistantRequest assistantRequest =
               AssistantRequest.builder().text(transcription).build();
+
           // Stream responses from assistant
           assistantPort.streamResponse(
               assistantRequest,
-              assitantResponse -> {
-                VaResponseDto socketResponseDto = transformer.transform(assitantResponse);
-                sendMessage(activeSessions.getBytesSession(), serializeResponse(socketResponseDto));
+              assistantResponse -> {
+                byte[] outputAudioStream =
+                    ttsAdapter.generateAudioStream(assistantResponse.getText());
+                byte[] socketResponseFrame =
+                    transformer.transform(assistantResponse, outputAudioStream);
+                sendMessage(
+                    activeSessions.getBytesSession(), new BinaryMessage(socketResponseFrame));
               });
         },
         (e, response) -> {
           log.error("Error handling STT result :: {}", e);
+          // todo: support for byte buffer
           sendMessage(activeSessions.getBytesSession(), serializeResponse(response));
         });
   }
@@ -131,6 +142,14 @@ public class VaWebsocketHandlerAdapter extends AbstractWebSocketHandler {
   }
 
   private void sendMessage(@NonNull WebSocketSession session, @NonNull TextMessage message) {
+    try {
+      session.sendMessage(message);
+    } catch (Exception e) {
+      log.error("Error when sending message for session :: {}", session.getId(), e);
+    }
+  }
+
+  private void sendMessage(@NonNull WebSocketSession session, @NonNull BinaryMessage message) {
     try {
       session.sendMessage(message);
     } catch (Exception e) {
